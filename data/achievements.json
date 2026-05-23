@@ -1,0 +1,34 @@
+{
+  "first_blood": {
+    "name": "初战告捷",
+    "desc": "消灭第一个敌人"
+  },
+  "wave_master": {
+    "name": "波次大师",
+    "desc": "完成所有波次"
+  },
+  "tower_collector": {
+    "name": "塔防收藏家",
+    "desc": "在一局中建造所有类型的塔"
+  },
+  "economist": {
+    "name": "经济大师",
+    "desc": "通关时剩余金币超过500"
+  },
+  "speed_run": {
+    "name": "速通达人",
+    "desc": "在3分钟内通关"
+  },
+  "upgrade_master": {
+    "name": "全面升级",
+    "desc": "将一座塔升到满级"
+  },
+  "boss_slayer": {
+    "name": "屠龙勇士",
+    "desc": "击杀10个BOSS敌人"
+  },
+  "no_leak": {
+    "name": "滴水不漏",
+    "desc": "不损失任何生命通关"
+  }
+}
