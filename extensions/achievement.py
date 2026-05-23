@@ -93,25 +93,22 @@ def install(game, settings):
     game._achievements = AchievementManager()
 
     def enhanced_collect(self, original):
-        kept = []
-        for enemy in self.enemies:
-            if enemy.reached:
-                self.lives -= enemy.leak
-            elif enemy.dead:
-                self.money += enemy.reward
-                self._achievements.stats["kills"] += 1
-                if enemy.kind == "boss":
-                    self._achievements.stats["boss_kills"] += 1
-            else:
-                kept.append(enemy)
-        self.enemies = kept
+        dead_enemies = [enemy for enemy in self.enemies if enemy.dead]
+        original()
+        for enemy in dead_enemies:
+            self._achievements.stats["kills"] += 1
+            self._achievements.stats["money_earned"] += enemy.reward
+            if enemy.kind == "boss":
+                self._achievements.stats["boss_kills"] += 1
 
     patch_method(game, 'collect_removed_enemies', enhanced_collect)
 
     def enhanced_place_tower(self, original, pos):
+        before_count = len(self.towers)
         original(pos)
-        self._achievements.stats["towers_placed"] += 1
-        self._achievements.stats["tower_kinds_used"].add(self.selected_tower)
+        if len(self.towers) > before_count:
+            self._achievements.stats["towers_placed"] += 1
+            self._achievements.stats["tower_kinds_used"].add(self.selected_tower)
 
     patch_method(game, 'place_tower', enhanced_place_tower)
 

@@ -60,7 +60,8 @@ def install(game, settings):
 
     def enhanced_update(self, original, dt):
         original(dt)
-        self._particles.update(dt)
+        if not getattr(self, "_paused", False):
+            self._particles.update(dt)
 
     patch_method(game, 'update', enhanced_update)
 

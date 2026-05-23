@@ -18,6 +18,12 @@ def install(game, settings):
 
     patch_method(game, 'handle_key', enhanced_handle_key)
 
+    def enhanced_handle_click(self, original, pos):
+        if not self._paused:
+            original(pos)
+
+    patch_method(game, 'handle_click', enhanced_handle_click)
+
     def enhanced_update(self, original, dt):
         if self._paused:
             return

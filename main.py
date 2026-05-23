@@ -653,7 +653,7 @@ class Game:
             if event.type == pygame.MOUSEBUTTONDOWN:
                 if event.button == 1:
                     self.handle_click(event.pos)
-                elif event.button == 3 and hasattr(self, "handle_right_click"):
+                elif event.button == 3 and hasattr(self, "handle_right_click") and not getattr(self, "_paused", False):
                     self.handle_right_click(event.pos)
 
     def handle_held_keys(self):

@@ -41,7 +41,7 @@ def install(game, settings):
     patch_method(game, 'handle_game_click', enhanced_handle_game_click)
 
     def enhanced_handle_key(self, original, key):
-        if key == pygame.K_u and self.state == "playing" and self._selected_tower_for_upgrade:
+        if key == pygame.K_u and self.state == "playing" and self._selected_tower_for_upgrade and not getattr(self, "_paused", False):
             tower = self._selected_tower_for_upgrade
             if not hasattr(tower, 'level'):
                 tower.level = 1
